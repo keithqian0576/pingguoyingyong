@@ -17,34 +17,78 @@ jobs:
       - name: 检出代码
         uses: actions/checkout@v6
 
-      - name: 检查 Xcode 环境
+      - name: 定位工程并检查文件完整性
+        run: |
+          echo "工作目录: $GITHUB_WORKSPACE"
+          echo "===== 仓库文件清单 ====="
+          find . -maxdepth 5 -not -path './.git/*' | sort | sed -n '1,160p'
+          echo "========================"
+          PROJ=$(find . -maxdepth 4 -type d -name "*.xcodeproj" -print -quit)
+          if [ -z "$PROJ" ]; then
+            echo "::error::仓库里没有找到 .xcodeproj 工程目录。请把 ios 文件组中的『小英语探险岛.xcodeproj』和『小英语探险岛』两个目录完整上传到仓库（可放根目录，也可放 ios/ 子目录），本 workflow 会自动定位。"
+            exit 1
+          fi
+          PROJ_DIR=$(dirname "$PROJ")
+          echo "找到工程: $PROJ"
+          echo "工程目录: $PROJ_DIR"
+          echo "PROJ=$GITHUB_WORKSPACE/${PROJ#./}" >> "$GITHUB_ENV"
+          echo "PROJ_DIR=$GITHUB_WORKSPACE/${PROJ_DIR#./}" >> "$GITHUB_ENV"
+          test -f "$PROJ/project.pbxproj" || { echo "::error::缺少 project.pbxproj"; exit 1; }
+          test -f "$PROJ/xcshareddata/xcschemes/小英语探险岛.xcscheme" || { echo "::error::缺少共享 scheme 文件 xcshareddata/xcschemes/小英语探险岛.xcscheme，请完整上传 .xcodeproj 目录"; exit 1; }
+          test -f "$PROJ_DIR/小英语探险岛/Info.plist" || { echo "::error::缺少 Info.plist"; exit 1; }
+          test -s "$PROJ_DIR/小英语探险岛/Resources/vocabulary.json" || { echo "::error::缺少 vocabulary.json"; exit 1; }
+          test -s "$PROJ_DIR/小英语探险岛/Resources/levels.json" || { echo "::error::缺少 levels.json"; exit 1; }
+          SWIFT_COUNT=$(find "$PROJ_DIR/小英语探险岛" -maxdepth 1 -name '*.swift' | wc -l | tr -d ' ')
+          echo "Swift 源文件数: $SWIFT_COUNT"
+          test "$SWIFT_COUNT" -eq 15 || { echo "::error::Swift 源文件应为 15 个，实际 $SWIFT_COUNT 个，说明上传不完整"; exit 1; }
+          echo "文件完整性检查通过"
+
+      - name: 初始化 Xcode 并打印环境
         run: |
           xcode-select -p
-          xcodebuild -version
-          xcodebuild -showsdks | grep -i iphoneos
-          xcodebuild -list -project "小英语探险岛.xcodeproj"
+          sudo xcodebuild -runFirstLaunch 2>&1 | tee "$RUNNER_TEMP/runfirstlaunch.log" || true
+          xcodebuild -version 2>&1 | tee "$RUNNER_TEMP/xcode-version.log"
+          xcodebuild -showsdks 2>&1 | tee "$RUNNER_TEMP/xcode-showsdks.log"
+          grep -Ei 'iphoneos|iOS [0-9]' "$RUNNER_TEMP/xcode-showsdks.log" || { echo "::error::该 runner 没有 iOS SDK，无法编译 iPad 应用"; exit 1; }
+          cd "$PROJ_DIR"
+          xcodebuild -list -project "小英语探险岛.xcodeproj" -json 2>&1 | tee "$RUNNER_TEMP/xcode-list.log"
+          grep -q '"小英语探险岛"' "$RUNNER_TEMP/xcode-list.log" || { echo "::error::工程里没有识别到名为『小英语探险岛』的 target/scheme"; exit 1; }
 
       - name: 编译 iOS App（云端生成，不签名）
         run: |
+          set -o pipefail
+          cd "$PROJ_DIR"
+          rm -rf "$GITHUB_WORKSPACE/build"
           xcodebuild \
             -project "小英语探险岛.xcodeproj" \
-            -target "小英语探险岛" \
+            -scheme "小英语探险岛" \
             -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$GITHUB_WORKSPACE/build" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM="" \
-            clean build
-          APP=$(find "build/Build/Products" -maxdepth 3 -type d -name "*.app" | head -n 1)
-          test -n "$APP"
-          test -f "$APP/小英语探险岛"
+            build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: 定位编译产物
+        run: |
+          echo "===== Products 目录 ====="
+          find "$GITHUB_WORKSPACE/build/Build/Products" -maxdepth 3 2>/dev/null | sed -n '1,80p' || true
+          APP=$(find "$GITHUB_WORKSPACE/build/Build/Products" -maxdepth 3 -type d -name "*.app" -print -quit 2>/dev/null || true)
+          if [ -z "$APP" ]; then
+            echo "::error::没有生成 .app，编译日志见 build-logs 附件中的 xcodebuild.log"
+            exit 1
+          fi
+          test -f "$APP/小英语探险岛" || { echo "::error::.app 里缺少可执行文件"; exit 1; }
           echo "APP_PATH=$APP" >> "$GITHUB_ENV"
+          echo "产物: $APP"
           ls -la "$APP"
 
       - name: 打包为未签名 ipa
         run: |
+          cd "$GITHUB_WORKSPACE"
           rm -rf Payload
           mkdir Payload
           cp -R "$APP_PATH" Payload/
@@ -58,3 +102,16 @@ jobs:
           name: ipa
           path: "小英语探险岛-未签名.ipa"
           if-no-files-found: error
+
+      - name: 上传诊断日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/xcodebuild.log
+            ${{ runner.temp }}/xcode-list.log
+            ${{ runner.temp }}/xcode-showsdks.log
+            ${{ runner.temp }}/xcode-version.log
+            ${{ runner.temp }}/runfirstlaunch.log
