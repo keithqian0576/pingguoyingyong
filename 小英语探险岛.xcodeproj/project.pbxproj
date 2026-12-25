@@ -1,0 +1,151 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EAAE42941A6047C185A0FF2B /* 小英语探险岛App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC781A3654048339BB69CD1 /* 小英语探险岛App.swift */; };
+		D9B00C5F8EE44E2487AF8694 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0410992D5CA94BB3ADEDA6E9 /* ContentView.swift */; };
+		5F496D5201D54B7A93DBC4C9 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9873FECAB2E9440885527A6E /* Theme.swift */; };
+		743D4D786F604CF3AA7AC9BA /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57F0F846232D4100A08C7139 /* Components.swift */; };
+		23CDD4154C28489C840559FD /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B296193A5CD406D8764EB5F /* Models.swift */; };
+		30696115704043E39941CE0B /* Vocabulary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80838D98C5EF4971A7F0051F /* Vocabulary.swift */; };
+		1AAA2688743E4290A30825DD /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185543C040E64AB080141483 /* Store.swift */; };
+		822D3EA55125495CA5EDF213 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4722A58DF9934AF1B5AD9AFF /* SpeechService.swift */; };
+		E8BEACFF188D45D7A3458A67 /* Scoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B631BD504EA424BB924F6AE /* Scoring.swift */; };
+		018082D1EF5849A6A71B1B6C /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34684FC8505245B8A5539677 /* TodayView.swift */; };
+		2815C7C8CA6A46ABB510B648 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 141B63E8F6C145EFA9A2582A /* StudyView.swift */; };
+		38295501B2804D76994D11EF /* ChallengeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D31532F74884447B89A7FBC /* ChallengeView.swift */; };
+		5947033F2D9F469E9AF01A2B /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E30D9BE7A764750ADEB729C /* ReviewView.swift */; };
+		4E050D455C334534923A8262 /* RewardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191049C893F947E49B875F07 /* RewardsView.swift */; };
+		ABE9889027714E958BB2FFAB /* ParentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E6ED366B07429DB80280E3 /* ParentView.swift */; };
+		56455D773C7A42AD8BA757E9 /* vocabulary.json in Resources */ = {isa = PBXBuildFile; fileRef = 9D01578B88394C859D976E27 /* vocabulary.json */; };
+		DAB8B1BDD8B14AD98A569316 /* levels.json in Resources */ = {isa = PBXBuildFile; fileRef = 93069322E3784954AE5087E6 /* levels.json */; };
+		F14D4C2A6DEC473BB7515CFC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F3967BC7F904B8FBC2161B9 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AF3534873CFD459885811DF5 /* 小英语探险岛.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "小英语探险岛.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9CC781A3654048339BB69CD1 /* 小英语探险岛App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 小英语探险岛App.swift; sourceTree = "<group>"; };
+		0410992D5CA94BB3ADEDA6E9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9873FECAB2E9440885527A6E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		57F0F846232D4100A08C7139 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		1B296193A5CD406D8764EB5F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		80838D98C5EF4971A7F0051F /* Vocabulary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vocabulary.swift; sourceTree = "<group>"; };
+		185543C040E64AB080141483 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		4722A58DF9934AF1B5AD9AFF /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		2B631BD504EA424BB924F6AE /* Scoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scoring.swift; sourceTree = "<group>"; };
+		34684FC8505245B8A5539677 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		141B63E8F6C145EFA9A2582A /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
+		7D31532F74884447B89A7FBC /* ChallengeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChallengeView.swift; sourceTree = "<group>"; };
+		1E30D9BE7A764750ADEB729C /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		191049C893F947E49B875F07 /* RewardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardsView.swift; sourceTree = "<group>"; };
+		20E6ED366B07429DB80280E3 /* ParentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentView.swift; sourceTree = "<group>"; };
+		9D01578B88394C859D976E27 /* vocabulary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = vocabulary.json; sourceTree = "<group>"; };
+		93069322E3784954AE5087E6 /* levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = levels.json; sourceTree = "<group>"; };
+		6F3967BC7F904B8FBC2161B9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C32D78F3F1F24F86B6B72703 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D8E82CF3C75644E1BF31CAC1 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		FD772EBDA0614D08A7FAC356 = {isa = PBXGroup; children = (2A01F5677F5642CDADB35BAB, 684AA976A1904C1F982A0B15); sourceTree = "<group>"; };
+		2A01F5677F5642CDADB35BAB /* 小英语探险岛 */ = {isa = PBXGroup; children = (9CC781A3654048339BB69CD1 /* 小英语探险岛App.swift */, 0410992D5CA94BB3ADEDA6E9 /* ContentView.swift */, 9873FECAB2E9440885527A6E /* Theme.swift */, 57F0F846232D4100A08C7139 /* Components.swift */, 1B296193A5CD406D8764EB5F /* Models.swift */, 80838D98C5EF4971A7F0051F /* Vocabulary.swift */, 185543C040E64AB080141483 /* Store.swift */, 4722A58DF9934AF1B5AD9AFF /* SpeechService.swift */, 2B631BD504EA424BB924F6AE /* Scoring.swift */, 34684FC8505245B8A5539677 /* TodayView.swift */, 141B63E8F6C145EFA9A2582A /* StudyView.swift */, 7D31532F74884447B89A7FBC /* ChallengeView.swift */, 1E30D9BE7A764750ADEB729C /* ReviewView.swift */, 191049C893F947E49B875F07 /* RewardsView.swift */, 20E6ED366B07429DB80280E3 /* ParentView.swift */, C3708B24B0B547CFB85509DA /* Resources */, 6F3967BC7F904B8FBC2161B9 /* Assets.xcassets */, C32D78F3F1F24F86B6B72703 /* Info.plist */); path = "小英语探险岛"; sourceTree = "<group>"; };
+		C3708B24B0B547CFB85509DA /* Resources */ = {isa = PBXGroup; children = (9D01578B88394C859D976E27 /* vocabulary.json */, 93069322E3784954AE5087E6 /* levels.json */); path = Resources; sourceTree = "<group>"; };
+		684AA976A1904C1F982A0B15 /* Products */ = {isa = PBXGroup; children = (AF3534873CFD459885811DF5 /* 小英语探险岛.app */,); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		470A3925D61D4DB0BD42514E /* 小英语探险岛 */ = {isa = PBXNativeTarget; buildConfigurationList = BC266A9BDC4C405F98CEB795; buildPhases = (95535A8C34C74911B804A56F, D8E82CF3C75644E1BF31CAC1, 2ECD30564FFD44238FA8CBF2); buildRules = (); dependencies = (); name = "小英语探险岛"; productName = "小英语探险岛"; productReference = AF3534873CFD459885811DF5; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C34B05C2757D415C90F061F9 /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { 470A3925D61D4DB0BD42514E = { CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = 8795EEBF57714DCBB06116B9; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, "zh-Hans"); mainGroup = FD772EBDA0614D08A7FAC356; productRefGroup = 684AA976A1904C1F982A0B15; projectDirPath = ""; projectRoot = ""; targets = (470A3925D61D4DB0BD42514E,); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2ECD30564FFD44238FA8CBF2 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (56455D773C7A42AD8BA757E9 /* vocabulary.json in Resources */, DAB8B1BDD8B14AD98A569316 /* levels.json in Resources */, F14D4C2A6DEC473BB7515CFC /* Assets.xcassets in Resources */); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		95535A8C34C74911B804A56F /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (EAAE42941A6047C185A0FF2B /* 小英语探险岛App.swift in Sources */, D9B00C5F8EE44E2487AF8694 /* ContentView.swift in Sources */, 5F496D5201D54B7A93DBC4C9 /* Theme.swift in Sources */, 743D4D786F604CF3AA7AC9BA /* Components.swift in Sources */, 23CDD4154C28489C840559FD /* Models.swift in Sources */, 30696115704043E39941CE0B /* Vocabulary.swift in Sources */, 1AAA2688743E4290A30825DD /* Store.swift in Sources */, 822D3EA55125495CA5EDF213 /* SpeechService.swift in Sources */, E8BEACFF188D45D7A3458A67 /* Scoring.swift in Sources */, 018082D1EF5849A6A71B1B6C /* TodayView.swift in Sources */, 2815C7C8CA6A46ABB510B648 /* StudyView.swift in Sources */, 38295501B2804D76994D11EF /* ChallengeView.swift in Sources */, 5947033F2D9F469E9AF01A2B /* ReviewView.swift in Sources */, 4E050D455C334534923A8262 /* RewardsView.swift in Sources */, ABE9889027714E958BB2FFAB /* ParentView.swift in Sources */); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		570D08B66AEA4BC0B1F39E80 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO;
+CLANG_ANALYZER_NONNULL = YES;
+CLANG_ENABLE_MODULES = YES;
+CLANG_ENABLE_OBJC_ARC = YES;
+COPY_PHASE_STRIP = NO;
+ENABLE_STRICT_OBJC_MSGSEND = YES;
+GCC_C_LANGUAGE_STANDARD = gnu17;
+GCC_NO_COMMON_BLOCKS = YES;
+GCC_OPTIMIZATION_LEVEL = 0;
+IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ONLY_ACTIVE_ARCH = YES;
+SDKROOT = iphoneos;
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = minimal;}; name = Debug; };
+		458A1DD2A0224832AC8A80C0 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO;
+CLANG_ANALYZER_NONNULL = YES;
+CLANG_ENABLE_MODULES = YES;
+CLANG_ENABLE_OBJC_ARC = YES;
+COPY_PHASE_STRIP = NO;
+ENABLE_STRICT_OBJC_MSGSEND = YES;
+GCC_C_LANGUAGE_STANDARD = gnu17;
+GCC_NO_COMMON_BLOCKS = YES;
+GCC_OPTIMIZATION_LEVEL = s;
+IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+MTL_ENABLE_DEBUG_INFO = NO;
+ONLY_ACTIVE_ARCH = NO;
+SDKROOT = iphoneos;
+
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = minimal;}; name = Release; };
+		B400F94261084371A4F3B39D /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+CODE_SIGN_STYLE = Automatic;
+CURRENT_PROJECT_VERSION = 1;
+DEVELOPMENT_TEAM = "";
+GENERATE_INFOPLIST_FILE = NO;
+INFOPLIST_FILE = "小英语探险岛/Info.plist";
+IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+MARKETING_VERSION = 1.0;
+PRODUCT_BUNDLE_IDENTIFIER = com.pg6114.xiaoyingyu;
+PRODUCT_NAME = "$(TARGET_NAME)";
+SWIFT_EMIT_LOC_STRINGS = YES;
+SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = minimal;
+TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+		58F04C2249E4446A8D92A3CF /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+CODE_SIGN_STYLE = Automatic;
+CURRENT_PROJECT_VERSION = 1;
+DEVELOPMENT_TEAM = "";
+GENERATE_INFOPLIST_FILE = NO;
+INFOPLIST_FILE = "小英语探险岛/Info.plist";
+IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+MARKETING_VERSION = 1.0;
+PRODUCT_BUNDLE_IDENTIFIER = com.pg6114.xiaoyingyu;
+PRODUCT_NAME = "$(TARGET_NAME)";
+SWIFT_EMIT_LOC_STRINGS = YES;
+SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = minimal;
+TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8795EEBF57714DCBB06116B9 /* Build configuration list for PBXProject "小英语探险岛" */ = {isa = XCConfigurationList; buildConfigurations = (570D08B66AEA4BC0B1F39E80 /* Debug */, 458A1DD2A0224832AC8A80C0 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BC266A9BDC4C405F98CEB795 /* Build configuration list for PBXNativeTarget "小英语探险岛" */ = {isa = XCConfigurationList; buildConfigurations = (B400F94261084371A4F3B39D /* Debug */, 58F04C2249E4446A8D92A3CF /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = C34B05C2757D415C90F061F9 /* Project object */;
+}
