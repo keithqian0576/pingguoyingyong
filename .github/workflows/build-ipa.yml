@@ -1,0 +1,60 @@
+name: 编译 iPad 安装包
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ipa-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15-intel' }}
+    timeout-minutes: 30
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v6
+
+      - name: 检查 Xcode 环境
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
+          xcodebuild -list -project "小英语探险岛.xcodeproj"
+
+      - name: 编译 iOS App（云端生成，不签名）
+        run: |
+          xcodebuild \
+            -project "小英语探险岛.xcodeproj" \
+            -target "小英语探险岛" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            clean build
+          APP=$(find "build/Build/Products" -maxdepth 3 -type d -name "*.app" | head -n 1)
+          test -n "$APP"
+          test -f "$APP/小英语探险岛"
+          echo "APP_PATH=$APP" >> "$GITHUB_ENV"
+          ls -la "$APP"
+
+      - name: 打包为未签名 ipa
+        run: |
+          rm -rf Payload
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry "小英语探险岛-未签名.ipa" Payload
+          test -s "小英语探险岛-未签名.ipa"
+          ls -lh "小英语探险岛-未签名.ipa"
+
+      - name: 上传安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: "小英语探险岛-未签名.ipa"
+          if-no-files-found: error
