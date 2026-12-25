@@ -29,7 +29,7 @@
 
 /* Begin PBXFileReference section */
 		AF3534873CFD459885811DF5 /* 小英语探险岛.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "小英语探险岛.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9CC781A3654048339BB69CD1 /* 小英语探险岛App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = 小英语探险岛App.swift; sourceTree = "<group>"; };
+		9CC781A3654048339BB69CD1 /* 小英语探险岛App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "小英语探险岛App.swift"; sourceTree = "<group>"; };
 		0410992D5CA94BB3ADEDA6E9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		9873FECAB2E9440885527A6E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		57F0F846232D4100A08C7139 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
