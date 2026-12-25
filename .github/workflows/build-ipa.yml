@@ -51,8 +51,12 @@ jobs:
           xcodebuild -showsdks 2>&1 | tee "$RUNNER_TEMP/xcode-showsdks.log"
           grep -Ei 'iphoneos|iOS [0-9]' "$RUNNER_TEMP/xcode-showsdks.log" || { echo "::error::该 runner 没有 iOS SDK，无法编译 iPad 应用"; exit 1; }
           cd "$PROJ_DIR"
-          xcodebuild -list -project "小英语探险岛.xcodeproj" -json 2>&1 | tee "$RUNNER_TEMP/xcode-list.log"
-          grep -q '"小英语探险岛"' "$RUNNER_TEMP/xcode-list.log" || { echo "::error::工程里没有识别到名为『小英语探险岛』的 target/scheme"; exit 1; }
+          set -o pipefail
+          xcodebuild -list -project "小英语探险岛.xcodeproj" -json 2>&1 | tee "$RUNNER_TEMP/xcode-list-json.log"
+          xcodebuild -list -project "小英语探险岛.xcodeproj" 2>&1 | tee "$RUNNER_TEMP/xcode-list.log"
+          grep -q '"schemes"' "$RUNNER_TEMP/xcode-list-json.log" || { echo "::error::xcodebuild -list -json 输出异常，见 build-logs 附件"; exit 1; }
+          grep -q '小英语探险岛' "$RUNNER_TEMP/xcode-list.log" || { echo "::error::工程里没有识别到名为『小英语探险岛』的 target/scheme，见 build-logs 附件"; exit 1; }
+          echo "工程与 scheme 识别正常"
 
       - name: 编译 iOS App（云端生成，不签名）
         run: |
@@ -97,7 +101,7 @@ jobs:
           ls -lh "小英语探险岛-未签名.ipa"
 
       - name: 上传安装包
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ipa
           path: "小英语探险岛-未签名.ipa"
@@ -105,13 +109,14 @@ jobs:
 
       - name: 上传诊断日志
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: build-logs
           if-no-files-found: ignore
           path: |
             ${{ runner.temp }}/xcodebuild.log
             ${{ runner.temp }}/xcode-list.log
+            ${{ runner.temp }}/xcode-list-json.log
             ${{ runner.temp }}/xcode-showsdks.log
             ${{ runner.temp }}/xcode-version.log
             ${{ runner.temp }}/runfirstlaunch.log
